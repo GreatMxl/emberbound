@@ -4,6 +4,10 @@
 
 **v1.0.0「余烬初燃」** · 无需安装、无需联网、无第三方运行依赖，打开即玩。
 
+> **在线试玩：** <https://greatmxl.github.io/emberbound/>  
+> **GitHub 仓库：** <https://github.com/GreatMxl/emberbound>  
+> 把在线试玩链接发给朋友，对方用电脑浏览器打开即可开始；无需下载或安装任何东西。
+
 ---
 
 ## 立即开始
@@ -83,6 +87,7 @@ node tests/run-all.mjs        # 依次运行以上全部
 ```
 
 - `tests/ui-smoke.mjs` 会通过 CDP 真实点击界面、刷新页面验证战斗存档、切换 1366×768，并把 30 多张截图写入系统临时目录（`%TEMP%/emberbound-shots`）。截图只用于本地验收，不随游戏分发。
+- 想对线上站点跑同一套端到端验收，可设置环境变量 `GAME_URL`（例如 `https://greatmxl.github.io/emberbound/`）后运行 `node tests/ui-smoke.mjs`。已用线上版本跑通全部检查。
 - 机器人模拟用于回归与粗略平衡采样，不代表真人胜率：最近一次每角色 20 局的样例结果为薪火 7 胜、霜镜 11 胜、暮影 8 胜；改进机器人策略后结论可能变化。
 
 ---
@@ -92,6 +97,7 @@ node tests/run-all.mjs        # 依次运行以上全部
 ```text
 emberbound/
 ├─ index.html                 入口（经典脚本加载，无需构建）
+├─ .nojekyll                  GitHub Pages 静态直出标记
 ├─ 开始游戏.cmd                Windows 双击启动
 ├─ css/
 │  ├─ base.css                变量、背景粒子、按钮、HUD、弹窗、提示
@@ -115,6 +121,7 @@ emberbound/
 │     ├─ combat-view.js       战斗场景模板、手牌布局、飘字
 │     └─ app.js               状态、路由、存档、交互
 ├─ tests/                     校验、单元测试、机器人模拟、浏览器冒烟
+├─ tools/deploy-github.mjs    一键部署到 GitHub + 开启 Pages（Node + GH_TOKEN，无额外依赖）
 └─ docs/DESIGN.md             完整设计文档（规则、数值、架构、路线图）
 ```
 
@@ -127,6 +134,7 @@ emberbound/
 - **加一个遗物**：在 `js/data/relics.js` 写 `onCombatStart / onTurnStart / onTurnEnd / onCardPlayed / onEnemyKilled / onBattleWin / onPickup` 等钩子，或 `battleGold / battleHeal / drawBonus / energyBonus / openingDraw / shopDiscount` 标志。
 - **加一段奇遇**：在 `js/data/events.js` 定义 `options[].apply(run, rng)`，返回结算文本；随机资源变化使用 `E.Run.*` 助手。
 - 所有改动后运行 `node tests/run-all.mjs`。引擎测试会确保每张牌（含升级版）都能实际执行，每个事件选项都能返回结果，每件遗物和每种药剂都能触发。
+- **更新线上版本**：在仓库根目录设置 `GH_TOKEN`（需 repo 权限）后运行 `node tools/deploy-github.mjs`；脚本会把当前目录全部文件作为一个新 commit 上传，并等待 GitHub Pages 重新构建。也可以直接在 GitHub 网页上传修改后的文件。
 
 **设计原则**：规则细节先行；数据驱动；纯逻辑与界面分离；没有构建工具和外部依赖，打开文件就是完整游戏。
 

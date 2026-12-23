@@ -8,6 +8,7 @@
     "test": "node tests/engine.test.js",
     "sim": "node tests/sim.js 20 7 0",
     "smoke": "node tests/ui-smoke.mjs",
+    "deploy": "node tools/deploy-github.mjs",
     "test:all": "node tests/run-all.mjs"
   }
 }

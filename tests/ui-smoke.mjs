@@ -13,7 +13,8 @@ const PORT = 9334 + Math.floor(Math.random() * 200);
 const profileDir = path.join(os.tmpdir(), 'emberbound-cdp-profile-' + Date.now());
 const shotsDir = path.join(os.tmpdir(), 'emberbound-shots');
 fs.mkdirSync(shotsDir, { recursive: true });
-const url = pathToFileURL(path.join(gameDir, 'index.html')).href;
+// 默认测试本地 index.html；设置 GAME_URL 可对线上站点（如 GitHub Pages）做同一套验收。
+const url = process.env.GAME_URL || pathToFileURL(path.join(gameDir, 'index.html')).href;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const errors = [];
@@ -158,7 +159,7 @@ async function main() {
   await sleep(500);
   await waitFor("window.Ember && window.Ember.App && document.querySelector('.title-screen')");
   const storageOk = await evaluate("(() => { try { localStorage.setItem('__ember_probe','1'); return localStorage.getItem('__ember_probe') === '1'; } catch (e) { return 'ERR: ' + e.message; } })()");
-  if (storageOk === true) ok('localStorage on file:// works'); else fail('localStorage on file:// failed: ' + storageOk);
+  if (storageOk === true) ok('localStorage works (' + (process.env.GAME_URL || 'file://') + ')'); else fail('localStorage failed: ' + storageOk);
   if (storageOk === true) await evaluate("localStorage.removeItem('__ember_probe')");
   await shot('01-title');
   await layoutCheck('title');
