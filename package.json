@@ -1,0 +1,13 @@
+{
+  "name": "emberbound",
+  "version": "1.0.0",
+  "private": true,
+  "description": "余烬牌局 Emberbound — 暗黑奇幻策略卡牌 Roguelike，零依赖浏览器游戏",
+  "scripts": {
+    "validate": "node tests/validate.js",
+    "test": "node tests/engine.test.js",
+    "sim": "node tests/sim.js 20 7 0",
+    "smoke": "node tests/ui-smoke.mjs",
+    "test:all": "node tests/run-all.mjs"
+  }
+}

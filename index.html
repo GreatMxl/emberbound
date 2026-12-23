@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0907">
+  <meta name="description" content="余烬牌局 Emberbound — 一款暗黑奇幻风格的策略卡牌 Roguelike。三行者、三幕远征、八十三张牌，在熄灭之前再赌一局。">
+  <title>余烬牌局 · Emberbound</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317120d'/%3E%3Cpath d='M32 8c4 14 16 17 16 31a16 16 0 0 1-32 0c0-7 4-10 8-13 0 5 3 8 6 8-1-9 0-18 2-26z' fill='%23ff9a4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/combat.css">
+</head>
+<body data-screen="title" data-theme="title">
+  <div id="bg" aria-hidden="true">
+    <canvas id="embers-canvas"></canvas>
+    <div class="bg-glow"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+  </div>
+  <main id="scene"><div class="boot">火焰正在点燃…</div></main>
+  <div id="overlay"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><div class="noscript">《余烬牌局》需要启用 JavaScript 才能点燃火焰。请在浏览器设置中允许本页面运行脚本。</div></noscript>
+  <script src="js/core.js"></script>
+  <script src="js/data/statuses.js"></script>
+  <script src="js/data/cards.js"></script>
+  <script src="js/data/relics.js"></script>
+  <script src="js/data/potions.js"></script>
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/enemies.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/game/combat.js"></script>
+  <script src="js/game/map.js"></script>
+  <script src="js/game/reward.js"></script>
+  <script src="js/game/run.js"></script>
+  <script src="js/game/meta.js"></script>
+  <script src="js/ui/audio.js"></script>
+  <script src="js/ui/common.js"></script>
+  <script src="js/ui/screens-main.js"></script>
+  <script src="js/ui/screens-meta.js"></script>
+  <script src="js/ui/combat-view.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>
